@@ -1,0 +1,118 @@
+
+======================================================================
+HEART DISEASE PREDICTION — MODEL REPORT
+======================================================================
+Generated: 2026-03-03 03:39:33
+
+BEST MODEL: ExtraTrees_Optuna_PolyAug
+  ROC AUC:   0.9372
+  Accuracy:  0.8370
+  F1-Score:  0.8598
+
+DATASET:
+  Training samples: 736
+  Test samples:     184
+  Features:         68
+
+FEATURES USED:
+  1. age
+  2. sex
+  3. trestbps
+  4. chol
+  5. fbs
+  6. thalch
+  7. exang
+  8. oldpeak
+  9. ca
+  10. ca_missing
+  11. thal_missing
+  12. slope_missing
+  13. fbs_missing
+  14. exang_missing
+  15. cp_0
+  16. cp_1
+  17. cp_2
+  18. cp_3
+  19. restecg_0
+  20. restecg_1
+  21. restecg_2
+  22. thal_0
+  23. thal_1
+  24. thal_2
+  25. slope_0
+  26. slope_1
+  27. slope_2
+  28. dataset_0
+  29. dataset_1
+  30. dataset_2
+  31. dataset_3
+  32. hr_reserve
+  33. oldpeak_per_age
+  34. chol_bp_ratio
+  35. age_squared
+  36. oldpeak_x_exang
+  37. age_x_sex
+  38. cardiac_risk
+  39. bp_high
+  40. chol_high
+  41. cp_0 exang
+  42. cp_0 cp_1
+  43. cp_0 cardiac_risk
+  44. cp_0 dataset_2
+  45. cp_0 age_x_sex
+  46. cp_0 sex
+  47. cp_0 ca
+  48. exang cp_1
+  49. exang cardiac_risk
+  50. exang dataset_2
+  51. exang age_x_sex
+  52. exang sex
+  53. exang ca
+  54. cp_1 cardiac_risk
+  55. cp_1 dataset_2
+  56. cp_1 age_x_sex
+  57. cp_1 sex
+  58. cp_1 ca
+  59. cardiac_risk dataset_2
+  60. cardiac_risk age_x_sex
+  61. cardiac_risk sex
+  62. cardiac_risk ca
+  63. dataset_2 age_x_sex
+  64. dataset_2 sex
+  65. dataset_2 ca
+  66. age_x_sex sex
+  67. age_x_sex ca
+  68. sex ca
+
+PREPROCESSING PIPELINE:
+  1. Encoding:   Label encoding for categoricals
+  2. Imputation: KNN Imputer (k=7, distance-weighted)
+  3. One-Hot:    cp, restecg, thal, slope, dataset
+  4. Engineering: hr_reserve, oldpeak_per_age, chol_bp_ratio, etc.
+  5. Scaling:    StandardScaler (fit on train only)
+  6. Polynomial: Degree-2 interactions on top 8 features
+
+ALL MODEL RESULTS:
+────────────────────────────────────────────────────────────
+  ExtraTrees_Optuna_PolyAug     : AUC = 0.9372
+  ExtraTrees                    : AUC = 0.9363
+  ExtraTrees_Optuna             : AUC = 0.9350
+  CatBoost                      : AUC = 0.9298
+  Voting_Top5                   : AUC = 0.9297
+  Stacking_Top5                 : AUC = 0.9295
+  CatBoost_PolyAug              : AUC = 0.9267
+  LogReg_L1                     : AUC = 0.9264
+  Stacking_PT                   : AUC = 0.9253
+  KNN                           : AUC = 0.9235
+  LogReg_EN                     : AUC = 0.9225
+  GradientBoosting              : AUC = 0.9220
+  LogReg_L2                     : AUC = 0.9210
+  XGBoost                       : AUC = 0.9198
+  LightGBM_PolyAug              : AUC = 0.9194
+  LightGBM                      : AUC = 0.9192
+  XGBoost_Optuna                : AUC = 0.9181
+  SVC                           : AUC = 0.9167
+  XGBoost_Optuna_PolyAug        : AUC = 0.9163
+  Random_Forest                 : AUC = 0.9118
+  Decision_Tree                 : AUC = 0.9116
+  Stacking_Augmented            : AUC = 0.8845
